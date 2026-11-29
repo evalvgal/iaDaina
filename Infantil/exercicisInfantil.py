@@ -6,7 +6,9 @@ def generar(tipus_actual):
     if tipus_actual == "dibuix_animat":
         # Crida i executa l'entorn interactiu de dibuix animat
         app_dibuix = DibuixAppGrafica()
-        app_dibuix.executar()
+        tornar_a_menu = app_dibuix.executar()
+        if tornar_a_menu:
+            return None
         return {
             "enunciat": "Dibuix Màgic i Animant",
             "detall": "Has creat un dibuix fantàstic!",

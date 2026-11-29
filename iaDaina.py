@@ -49,8 +49,10 @@ def main():
                 # 3. Accions específiques de la pantalla d'EXERCICI
                 if estat_app == "EXERCICI":
                     if "_genera" in rects_actuals and rects_actuals["_genera"].collidepoint(pos_mouse):
-                        model.generar_nou_exercici()
+                        exercici = model.generar_nou_exercici()
                         feedback_actual = ""
+                        if exercici is None:
+                            estat_app = "MENU_SUBTIPUS"
                     elif "_passos" in rects_actuals and rects_actuals["_passos"].collidepoint(pos_mouse):
                         estat_app = "PASSOS"
 
@@ -65,9 +67,10 @@ def main():
                     for subtipus, rect in rects_actuals.items():
                         if subtipus not in ["_sortida", "_enrere"] and rect.collidepoint(pos_mouse):
                             model.configurar_subtipus(subtipus)
-                            model.generar_nou_exercici()
+                            exercici = model.generar_nou_exercici()
                             feedback_actual = ""
-                            estat_app = "EXERCICI"
+                            if exercici is not None:
+                                estat_app = "EXERCICI"
 
             elif event.type == pygame.KEYDOWN:
                 # Tecla ESC: Tanca l'aplicació

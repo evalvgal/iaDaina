@@ -7,6 +7,7 @@ import sys
 import math
 import pygame
 from Infantil.Dibuix.dibuix import DibuixModel
+from versio_iaDaina import VERSIO_DIBUIX, AUTORA
 
 pygame.init()
 
@@ -89,6 +90,7 @@ class DibuixAppGrafica:
         self.dibuixant = False
 
         self.font_botons = pygame.font.SysFont("Helvetica", 17, bold=True)
+        self.font_peu = pygame.font.SysFont("Helvetica", 13)
         self.font_avis = pygame.font.SysFont("Helvetica", 26, bold=True)
         self.font_estat = pygame.font.SysFont("Helvetica", 24, bold=True)
 
@@ -117,7 +119,7 @@ class DibuixAppGrafica:
         # Botó Enrere col·locat just al costat esquerre del botó Sortir
         self.btn_enrere = BotoUI(pygame.Rect(w - marge - 130 - 145, marge, 135, alt_btn), "Enrere", COL_ENRERE, COL_ENRERE_HOV)
 
-        y_inf = h - marge - alt_btn
+        y_inf = h - marge - alt_btn - 8
         self.btn_goma = BotoUI(pygame.Rect(marge, y_inf, 105, alt_btn), "Goma", COL_GOMA, (211, 84, 0))
         self.btn_netejar = BotoUI(pygame.Rect(marge + 115, y_inf, 135, alt_btn), "Netejar", COL_NETEJAR, COL_NETEJAR_HOV)
         self.btn_animar = BotoUI(pygame.Rect(marge + 260, y_inf, 160, alt_btn), "Animar dibuix", COL_ANIMAR, COL_ANIMAR_HOV)
@@ -132,6 +134,12 @@ class DibuixAppGrafica:
         for i, col in enumerate(self.colors_paleta):
             rect_c = pygame.Rect(inici_x + (i * espai) - radi, centre_y - radi, radi * 2, radi * 2)
             self.botons_colors.append((rect_c, col))
+
+    def _dibuixar_peu_versio_dibuix(self) -> None:
+        w, h = self.ventana.get_size()
+        marge = 25
+        txt_info = self.font_peu.render(f"{VERSIO_DIBUIX} ·· {AUTORA}", True, (110, 115, 130))
+        self.ventana.blit(txt_info, (w - marge - txt_info.get_width(), h - txt_info.get_height() - 4))
 
     def alternar_pantalla_completa(self) -> None:
         self.es_pantalla_completa = not self.es_pantalla_completa
@@ -451,13 +459,14 @@ class DibuixAppGrafica:
             else:
                 pygame.draw.circle(self.ventana, (200, 200, 210), centre, radi, 2)
 
+        self._dibuixar_peu_versio_dibuix()
         pygame.display.flip()
 
-    def executar(self) -> None:
+    def executar(self) -> bool:
         while True:
             dt = reloj.tick(60) / 1000.0
             continuar = self.processar_esdeveniments()
             if continuar is False:
-                break  # Surt del dibuix i torna al menú d'infantil
+                return True  # Torna al menú de selecció d'exercicis d'Infantil
             self.model.actualitzar_animacio(dt, *self.ventana.get_size())
             self.renderitzar()

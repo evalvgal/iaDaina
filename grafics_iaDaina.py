@@ -1,4 +1,5 @@
 import pygame
+from versio_iaDaina import VERSIO_GENERAL, AUTORA
 
 # Colors corporatius i pedagògics
 BLANC = (255, 255, 255)
@@ -60,6 +61,12 @@ class VistaGraficaDaina:
         self._dibuixar_boto_interactiu(rect, BLAU_BOTO, BLAU_CLAR, "Enrere")
         return rect
 
+    def _dibuixar_peu_versio(self, versio):
+        marge_dret = 25
+        y_linia = self.alcada - 30
+        txt_info = self.font_petita.render(f"{versio} ·· {AUTORA}", True, (110, 110, 110))
+        self.screen.blit(txt_info, (self.amplada - marge_dret - txt_info.get_width(), y_linia))
+
     def _dibuixar_text_multilinia(self, text, font, color, x, y, max_amplada):
         """ Divideix el text automàticament en diverses línies si supera l'amplada màxima """
         paraules = text.split(' ')
@@ -108,6 +115,8 @@ class VistaGraficaDaina:
         rect_sortida = self._dibuixar_boto_sortida()
         rects_botons["_sortida"] = rect_sortida
 
+        self._dibuixar_peu_versio(VERSIO_GENERAL)
+
         return rects_botons
 
     def dibuixar_menu_subtipus(self, etapa_actual, llista_subtipus):
@@ -131,6 +140,8 @@ class VistaGraficaDaina:
         rect_sortida = self._dibuixar_boto_sortida()
         rects_botons["_enrere"] = rect_enrere
         rects_botons["_sortida"] = rect_sortida
+
+        self._dibuixar_peu_versio(VERSIO_GENERAL)
 
         return rects_botons
 
@@ -158,6 +169,8 @@ class VistaGraficaDaina:
         rect_passos = pygame.Rect(self.amplada // 2 - 240, self.alcada - 70, 240, 50)
         self._dibuixar_boto_interactiu(rect_passos, TARONJA_AJUDA, TARONJA_CLAR, "Mostra solució pas a pas")
 
+        self._dibuixar_peu_versio(VERSIO_GENERAL)
+
         return {
             "_enrere": rect_enrere, 
             "_sortida": rect_sortida, 
@@ -182,6 +195,8 @@ class VistaGraficaDaina:
 
         rect_enrere = self._dibuixar_boto_enrere()
         rect_sortida = self._dibuixar_boto_sortida()
+
+        self._dibuixar_peu_versio(VERSIO_GENERAL)
 
         return {
             "_enrere": rect_enrere,
