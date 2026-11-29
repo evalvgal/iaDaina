@@ -28,9 +28,9 @@ iaDaina/
 │   └── exercicisPrimaria.py
 ├── esquemaiaDaina.py
 ├── grafics_iaDaina.py
-├── iaReglesDaina.py
 ├── iaDaina.py
 ├── iaReglesDaina.py
+├── versio_iaDaina.py
 └── README.md
 ```
 
