@@ -119,21 +119,22 @@ class VistaGraficaDaina:
 
         return rects_botons
 
-    def dibuixar_menu_subtipus(self, etapa_actual, llista_subtipus):
+    def dibuixar_menu_subtipus(self, etapa_actual, menu_actual, cami_menu=""):
         self.screen.fill(GRIS_FONS)
         titol = self.font_gran.render(f"Etapa: {etapa_actual.capitalize()}", True, NEGRE)
         self.screen.blit(titol, (self.amplada // 2 - titol.get_width() // 2, 50))
         
-        sub = self.font_mitjana.render("Selecciona el tipus d'exercici:", True, (100, 100, 100))
+        text_sub = cami_menu if cami_menu else "Selecciona el tipus d'exercici:"
+        sub = self.font_mitjana.render(text_sub, True, (100, 100, 100))
         self.screen.blit(sub, (self.amplada // 2 - sub.get_width() // 2, 110))
 
         rects_botons = {}
         y_inici = 190
-        for subtipus in llista_subtipus:
+        for clau, node in menu_actual.items():
             rect = pygame.Rect(self.amplada // 2 - 220, y_inici, 440, 60)
-            text_visible = subtipus.replace("_", " ").capitalize()
+            text_visible = node["label"]
             self._dibuixar_boto_interactiu(rect, BLAU_PASTEL, BLAU_CLAR, text_visible)
-            rects_botons[subtipus] = rect
+            rects_botons[clau] = rect
             y_inici += 80
 
         rect_enrere = self._dibuixar_boto_enrere()

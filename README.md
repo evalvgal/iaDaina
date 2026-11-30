@@ -21,9 +21,71 @@ iaDaina/
 │   │   ├── __init__.py
 │   │   ├── dibuix.py
 │   │   └── grafics_dibuix.py
+│   ├── Lectoescriptura/
+│   │   ├── __init__.py
+│   │   ├── nombreslletres.py
+│   │   └── grafics_nombreslletres.py
 │   ├── __init__.py
 │   └── exercicisInfantil.py
 ├── Primaria/
+│   ├── Llengua/
+│   │   ├── Accentuacio/
+│   │   │   ├── Diacritica/
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── diacritics.py
+│   │   │   │   ├── diccionari_diacritics.py
+│   │   │   │   └── grafics_diacritics.py
+│   │   │   ├── Paraules/
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── accentuacio.py
+│   │   │   │   ├── diccionari.py
+│   │   │   │   └── grafics_accentuacio.py
+│   │   │   └── __init__.py
+│   │   └── __init__.py
+│   ├── DiftongsHiats/
+│   │   ├── __init__.py
+│   │   ├── diftongshiat.py
+│   │   ├── diccionaridiftongshiat.py
+│   │   └── grafics_diftongshiat.py
+│   ├── DUC/
+│   │   ├── __init__.py
+│   │   ├── DUC.py
+│   │   └── grafics_DUC.py
+│   ├── Matematiques/
+│   │   ├── ConcepteUDC/
+│   │   │   ├── __init__.py
+│   │   │   ├── concepteUDC2.py
+│   │   │   └── grafics_concepteUDC2.py
+│   │   ├── Descomposicio/
+│   │   │   ├── __init__.py
+│   │   │   ├── descomposicio.py
+│   │   │   ├── diccionariDescomposicio.py
+│   │   │   └── grafics_descomposicio.py
+│   │   ├── mcmMcd/
+│   │   │   ├── __init__.py
+│   │   │   ├── mcmMcd.py
+│   │   │   ├── diccionarimcmMcd.py
+│   │   │   └── grafics_mcmMcd.py
+│   │   ├── Operacions/
+│   │   │   ├── Fraccions/
+│   │   │   │   ├── Sumes/
+│   │   │   │   ├── Restes/
+│   │   │   │   ├── Multiplicacions/
+│   │   │   │   │   ├── __init__.py
+│   │   │   │   │   ├── multiplicaFraccio.py
+│   │   │   │   │   ├── diccionariMultiplicaFraccio.py
+│   │   │   │   │   └── grafics_multiplicaFraccio.py
+│   │   │   │   └── Divisions/
+│   │   │   │       ├── __init__.py
+│   │   │   │       ├── divisioFraccio.py
+│   │   │   │       ├── diccionariDivisioFraccio.py
+│   │   │   │       └── grafics_divisioFraccio.py
+│   │   │   └── Nombres/
+│   │   │       ├── Sumes/
+│   │   │       ├── Restes/
+│   │   │       ├── Multiplicacions/
+│   │   │       └── Divisions/
+│   │   └── __init__.py
 │   ├── __init__.py
 │   └── exercicisPrimaria.py
 ├── esquemaiaDaina.py
@@ -37,11 +99,23 @@ iaDaina/
 ### 🧸 Educació Infantil
 
 - **Infantil/Dibuix/**: Aplicació interactiva de dibuix lliure amb animació procedimental intel·ligent. Classifica automàticament els traços (onades, personatges caminant com lletres/figures amb rebot i pas sincronitzat, mans que saluden o figures geomètriques) i els dóna vida amb partícules. Està composta per `dibuix.py` i `grafics_dibuix.py`.
+- **Infantil/Lectoescriptura/**: Aplicació interactiva perquè l'alumnat practiqui l'escriptura de nombres (0-9) i lletres (majúscules i minúscules) a la pissarra digital: primer es mostra una animació de com es traça l'element i després l'infant el resegueix amb el dit. Està composta per `nombreslletres.py` (control del joc i estats) i `grafics_nombreslletres.py` (vista Pygame).
 - **Infantil/exercicisInfantil.py**: Generació d'exercicis de comptatge d'objectes i reconeixement de formes.
 
 ### 🎒 Educació Primària
 
-- **Primaria/exercicisPrimaria.py**: Activitats d'aritmètica bàsica (sumes, restes, multiplicacions) i ortografia/diacritics en català.
+En entrar a l'etapa de Primària, la navegació es fa mitjançant menús en cascada: primer se selecciona **Llengua** o **Matemàtiques**; dins de Matemàtiques, l'opció **Operacions** obre al seu torn un submenú per triar entre **Fraccions** i **Nombres**, i finalment entre **Sumes**, **Restes**, **Multiplicacions** i **Divisions**.
+
+- **Primaria/exercicisPrimaria.py**: Activitats d'Operacions amb Nombres (sumes, restes, multiplicacions i divisions senzilles) i Operacions amb Fraccions (sumes i restes amb simplificació automàtica del resultat).
+- **Primaria/Matematiques/Operacions/Fraccions/Multiplicacions/**: Aplicació interactiva per practicar la multiplicació de fraccions: mostra pas a pas la multiplicació dels numeradors i dels denominadors i, a continuació, la reducció de la fracció mitjançant la descomposició en factors primers i el càlcul del M.C.D. Està composta per `multiplicaFraccio.py` (control del joc i estats), `diccionariMultiplicaFraccio.py` (lògica matemàtica) i `grafics_multiplicaFraccio.py` (vista Pygame).
+- **Primaria/Matematiques/Operacions/Fraccions/Divisions/**: Aplicació interactiva per practicar la divisió de fraccions: mostra pas a pas el càlcul del numerador i el denominador del resultat (multiplicació en creu) i, a continuació, la reducció de la fracció mitjançant la descomposició en factors primers i el càlcul del M.C.D. Està composta per `divisioFraccio.py` (control del joc i estats), `diccionariDivisioFraccio.py` (lògica matemàtica) i `grafics_divisioFraccio.py` (vista Pygame).
+- **Primaria/Matematiques/ConcepteUDC/**: Aplicació interactiva per treballar el concepte d'Unitats, Desenes i Centenes amb blocs de base 10 i explicacions pedagògiques progressives. Està composta per `concepteUDC2.py` (model) i `grafics_concepteUDC2.py` (vista Pygame).
+- **Primaria/Matematiques/Descomposicio/**: Aplicació interactiva amb teoria dels nombres primers i de la descomposició factorial, i una zona d'exercicis que mostra pas a pas la divisió d'un número fins arribar a la seva expressió en producte de potències de factors primers. Està composta per `descomposicio.py` (control del joc i estats), `diccionariDescomposicio.py` (teoria i càlculs) i `grafics_descomposicio.py` (vista Pygame).
+- **Primaria/Matematiques/mcmMcd/**: Aplicació interactiva amb teoria del Mínim Comú Múltiple (m.c.m.) i el Màxim Comú Divisor (M.C.D.), amb factorització en ratlla vertical, i una zona d'exercicis que calcula pas a pas el m.c.m. i el M.C.D. de dos números. Està composta per `mcmMcd.py` (control del joc i estats), `diccionarimcmMcd.py` (teoria i càlculs) i `grafics_mcmMcd.py` (vista Pygame).
+- **Primaria/Llengua/Accentuacio/Diacritica/**: Aplicació interactiva per repassar els 15 parells d'accents diacrítics en català (bé/be, mà/ma, què/que...), amb targetes comparatives, categoria gramatical, significat i exemples amb ressaltat intel·ligent de la paraula dins la frase. Està composta per `diacritics.py` (model), `diccionari_diacritics.py` (banc de dades) i `grafics_diacritics.py` (vista Pygame).
+- **Primaria/Llengua/Accentuacio/Paraules/**: Aplicació interactiva amb dues seccions: consulta de les normes d'accentuació (agudes, planes i esdrúixoles) amb exemples visuals per síl·labes, i un Mode Joc de pràctica on l'alumnat ha de deduir si una paraula porta accent. Està composta per `accentuacio.py` (model), `diccionari.py` (banc de normes i paraules) i `grafics_accentuacio.py` (vista Pygame).
+- **Primaria/Llengua/DiftongsHiats/**: Aplicació interactiva amb un menú de tres seccions: teoria dels diftongs (creixents i decreixents), teoria dels hiats amb exemples, i una zona d'exercicis on l'alumnat ha d'identificar el fenomen d'una paraula i separar-la en síl·labes. Està composta per `diftongshiat.py` (control del joc i estats), `diccionaridiftongshiat.py` (banc de teoria i exercicis) i `grafics_diftongshiat.py` (vista Pygame).
+- **Primaria/Llengua/DUC/**: Aplicació interactiva per aprendre la regla pnemotècnica del DUC (Desenes, Unitats, Centenes), que revela progressivament les xifres d'un número i com s'escriu en lletres en català. Està composta per `DUC.py` (model) i `grafics_DUC.py` (vista Pygame).
 
 ### 📐 Educació Secundària Obligatòria (ESO)
 

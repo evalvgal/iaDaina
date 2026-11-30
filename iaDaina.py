@@ -40,7 +40,8 @@ def main():
                 # 2. Botó blau "Enrere"
                 if "_enrere" in rects_actuals and rects_actuals["_enrere"].collidepoint(pos_mouse):
                     if estat_app == "MENU_SUBTIPUS":
-                        estat_app = "MENU_ETAPA"
+                        if not model.retrocedir_menu():
+                            estat_app = "MENU_ETAPA"
                     elif estat_app == "EXERCICI":
                         estat_app = "MENU_SUBTIPUS"
                     elif estat_app == "PASSOS":
@@ -64,13 +65,14 @@ def main():
                             estat_app = "MENU_SUBTIPUS"
 
                 elif estat_app == "MENU_SUBTIPUS":
-                    for subtipus, rect in rects_actuals.items():
-                        if subtipus not in ["_sortida", "_enrere"] and rect.collidepoint(pos_mouse):
-                            model.configurar_subtipus(subtipus)
-                            exercici = model.generar_nou_exercici()
-                            feedback_actual = ""
-                            if exercici is not None:
-                                estat_app = "EXERCICI"
+                    for clau, rect in rects_actuals.items():
+                        if clau not in ["_sortida", "_enrere"] and rect.collidepoint(pos_mouse):
+                            es_fulla = model.seleccionar_opcio_menu(clau)
+                            if es_fulla:
+                                exercici = model.generar_nou_exercici()
+                                feedback_actual = ""
+                                if exercici is not None:
+                                    estat_app = "EXERCICI"
 
             elif event.type == pygame.KEYDOWN:
                 # Tecla ESC: Tanca l'aplicació
@@ -86,8 +88,9 @@ def main():
         if estat_app == "MENU_ETAPA":
             rects_actuals = vista.dibuixar_menu_principal()
         elif estat_app == "MENU_SUBTIPUS":
-            subtipus_disponibles = model.obtenir_subtipus_etapa()
-            rects_actuals = vista.dibuixar_menu_subtipus(model.etapa_actual, subtipus_disponibles)
+            menu_actual = model.obtenir_menu_actual()
+            cami_menu = model.obtenir_titol_menu()
+            rects_actuals = vista.dibuixar_menu_subtipus(model.etapa_actual, menu_actual, cami_menu)
         elif estat_app == "EXERCICI":
             rects_actuals = vista.dibuixar_pantalla_exercici(model.exercici_actual, feedback_actual)
         elif estat_app == "PASSOS":

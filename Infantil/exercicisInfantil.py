@@ -1,6 +1,7 @@
 import random
 from esquemaiaDaina import EDUCATIONAL_RULES
 from Infantil.Dibuix.grafics_dibuix import DibuixAppGrafica
+from Infantil.Lectoescriptura.nombreslletres import JocLectoEscriptura
 
 def generar(tipus_actual):
     if tipus_actual == "dibuix_animat":
@@ -14,6 +15,24 @@ def generar(tipus_actual):
             "detall": "Has creat un dibuix fantàstic!",
             "resposta_correcta": "creat",
             "passos": ["1. Dibuixa el que vulguis.", "2. Prem 'Animar dibuix' per veure'l cobrar vida."],
+            "tipus": tipus_actual
+        }
+
+    if tipus_actual == "lectoescriptura":
+        # Crida i executa l'entorn interactiu de lectoescriptura (nombres i lletres)
+        app_lectoescriptura = JocLectoEscriptura()
+        tornar_a_menu = app_lectoescriptura.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Lectoescriptura: Nombres i Lletres",
+            "detall": "Has practicat l'escriptura resseguint nombres i lletres!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Tria si vols practicar nombres o lletres.",
+                "2. Mira com s'escriu l'element animat a la pissarra.",
+                "3. Ressegueix-lo amb el dit per completar-lo."
+            ],
             "tipus": tipus_actual
         }
 
