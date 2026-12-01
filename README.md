@@ -69,7 +69,15 @@ iaDaina/
 │   │   ├── Operacions/
 │   │   │   ├── Fraccions/
 │   │   │   │   ├── Sumes/
+│   │   │   │   │   ├── __init__.py
+│   │   │   │   │   ├── sumaFraccio.py
+│   │   │   │   │   ├── diccionariSumaFraccio.py
+│   │   │   │   │   └── grafics_sumaFraccio.py
 │   │   │   │   ├── Restes/
+│   │   │   │   │   ├── __init__.py
+│   │   │   │   │   ├── restaFraccio.py
+│   │   │   │   │   ├── diccionariRestaFraccio.py
+│   │   │   │   │   └── grafics_restaFraccio.py
 │   │   │   │   ├── Multiplicacions/
 │   │   │   │   │   ├── __init__.py
 │   │   │   │   │   ├── multiplicaFraccio.py
@@ -82,9 +90,23 @@ iaDaina/
 │   │   │   │       └── grafics_divisioFraccio.py
 │   │   │   └── Nombres/
 │   │   │       ├── Sumes/
+│   │   │       │   ├── __init__.py
+│   │   │       │   ├── sumes_portades.py
+│   │   │       │   └── grafics_sumes.py
 │   │   │       ├── Restes/
+│   │   │       │   ├── __init__.py
+│   │   │       │   ├── resta_portades.py
+│   │   │       │   └── grafics_restes.py
 │   │   │       ├── Multiplicacions/
+│   │   │       │   ├── __init__.py
+│   │   │       │   ├── multiplicacio.py
+│   │   │       │   ├── diccionarimultiplicacio.py
+│   │   │       │   └── grafics_multiplicacio.py
 │   │   │       └── Divisions/
+│   │   │           ├── __init__.py
+│   │   │           ├── divisio.py
+│   │   │           ├── diccionaridivisio.py
+│   │   │           └── grafics_divisio.py
 │   │   └── __init__.py
 │   ├── __init__.py
 │   └── exercicisPrimaria.py
@@ -106,7 +128,12 @@ iaDaina/
 
 En entrar a l'etapa de Primària, la navegació es fa mitjançant menús en cascada: primer se selecciona **Llengua** o **Matemàtiques**; dins de Matemàtiques, l'opció **Operacions** obre al seu torn un submenú per triar entre **Fraccions** i **Nombres**, i finalment entre **Sumes**, **Restes**, **Multiplicacions** i **Divisions**.
 
-- **Primaria/exercicisPrimaria.py**: Activitats d'Operacions amb Nombres (sumes, restes, multiplicacions i divisions senzilles) i Operacions amb Fraccions (sumes i restes amb simplificació automàtica del resultat).
+- **Primaria/Matematiques/Operacions/Nombres/Sumes/**: Aplicació interactiva per practicar la suma amb portades amb nombres de tres xifres: mostra columna per columna (unitats, decenes i centenes) la suma de les xifres, l'animació de la portada cap a la columna següent i el resultat final. Està composta per `sumes_portades.py` (model i fases) i `grafics_sumes.py` (vista Pygame).
+- **Primaria/Matematiques/Operacions/Nombres/Restes/**: Aplicació interactiva per practicar la resta amb portades (mètode de compensació) amb nombres de tres xifres: mostra columna per columna (centenes, decenes i unitats) com s'afegeix l'1 a la xifra de dalt, l'animació de la portada cap a la columna següent i la suma a la xifra de sota. Està composta per `resta_portades.py` (model i fases) i `grafics_restes.py` (vista Pygame).
+- **Primaria/Matematiques/Operacions/Nombres/Multiplicacions/**: Aplicació interactiva per practicar les multiplicacions amb portades, amb tres modalitats (multiplicador d'1, 2 o 3 xifres): mostra la disposició vertical, la visualització gràfica de les portades i l'explicació pas a pas de cada producte parcial. Està composta per `multiplicacio.py` (control del joc i estats), `diccionarimultiplicacio.py` (lògica matemàtica) i `grafics_multiplicacio.py` (vista Pygame).
+- **Primaria/Matematiques/Operacions/Nombres/Divisions/**: Aplicació interactiva per practicar les divisions pas a pas amb el mètode de la caixa, amb tres modalitats (divisor d'1, 2 o 3 xifres): mostra com es baixa cada xifra, l'explicació textual sincronitzada i la prova de la divisió. Està composta per `divisio.py` (control del joc i estats), `diccionaridivisio.py` (lògica matemàtica) i `grafics_divisio.py` (vista Pygame).
+- **Primaria/Matematiques/Operacions/Fraccions/Sumes/**: Aplicació interactiva per practicar la suma de fraccions, amb dues modalitats: mateix denominador i denominadors diferents (amb càlcul previ de l'm.c.m.). Mostra pas a pas la suma dels numeradors i, a continuació, la reducció de la fracció mitjançant la descomposició en factors primers i el càlcul del M.C.D. Està composta per `sumaFraccio.py` (control del joc i estats), `diccionariSumaFraccio.py` (lògica matemàtica) i `grafics_sumaFraccio.py` (vista Pygame).
+- **Primaria/Matematiques/Operacions/Fraccions/Restes/**: Aplicació interactiva per practicar la resta de fraccions, amb dues modalitats: mateix denominador i denominadors diferents (amb càlcul previ de l'm.c.m.). Mostra pas a pas la resta dels numeradors i, a continuació, la reducció de la fracció mitjançant la descomposició en factors primers i el càlcul del M.C.D. Està composta per `restaFraccio.py` (control del joc i estats), `diccionariRestaFraccio.py` (lògica matemàtica) i `grafics_restaFraccio.py` (vista Pygame).
 - **Primaria/Matematiques/Operacions/Fraccions/Multiplicacions/**: Aplicació interactiva per practicar la multiplicació de fraccions: mostra pas a pas la multiplicació dels numeradors i dels denominadors i, a continuació, la reducció de la fracció mitjançant la descomposició en factors primers i el càlcul del M.C.D. Està composta per `multiplicaFraccio.py` (control del joc i estats), `diccionariMultiplicaFraccio.py` (lògica matemàtica) i `grafics_multiplicaFraccio.py` (vista Pygame).
 - **Primaria/Matematiques/Operacions/Fraccions/Divisions/**: Aplicació interactiva per practicar la divisió de fraccions: mostra pas a pas el càlcul del numerador i el denominador del resultat (multiplicació en creu) i, a continuació, la reducció de la fracció mitjançant la descomposició en factors primers i el càlcul del M.C.D. Està composta per `divisioFraccio.py` (control del joc i estats), `diccionariDivisioFraccio.py` (lògica matemàtica) i `grafics_divisioFraccio.py` (vista Pygame).
 - **Primaria/Matematiques/ConcepteUDC/**: Aplicació interactiva per treballar el concepte d'Unitats, Desenes i Centenes amb blocs de base 10 i explicacions pedagògiques progressives. Està composta per `concepteUDC2.py` (model) i `grafics_concepteUDC2.py` (vista Pygame).

@@ -1,5 +1,3 @@
-import random
-from fractions import Fraction
 from Primaria.Matematiques.ConcepteUDC.grafics_concepteUDC2 import ConcepteUDC2AppGrafica
 from Primaria.Llengua.Accentuacio.Diacritica.grafics_diacritics import DiacriticsAppGrafica
 from Primaria.Llengua.Accentuacio.Paraules.grafics_accentuacio import AccentuacioAppGrafica
@@ -9,6 +7,12 @@ from Primaria.Matematiques.Descomposicio.descomposicio import ControladorDescomp
 from Primaria.Matematiques.mcmMcd.mcmMcd import ControladorMcmMcd
 from Primaria.Matematiques.Operacions.Fraccions.Divisions.divisioFraccio import ControladorDivisioFraccio
 from Primaria.Matematiques.Operacions.Fraccions.Multiplicacions.multiplicaFraccio import ControladorMultiplicaFraccio
+from Primaria.Matematiques.Operacions.Fraccions.Restes.restaFraccio import ControladorRestaFraccio
+from Primaria.Matematiques.Operacions.Fraccions.Sumes.sumaFraccio import ControladorSumaFraccio
+from Primaria.Matematiques.Operacions.Nombres.Divisions.divisio import ControladorDivisio
+from Primaria.Matematiques.Operacions.Nombres.Multiplicacions.multiplicacio import ControladorMultiplicacio
+from Primaria.Matematiques.Operacions.Nombres.Restes.grafics_restes import RestaPortadesApp
+from Primaria.Matematiques.Operacions.Nombres.Sumes.grafics_sumes import SumaPortadesApp
 
 def generar(tipus_actual):
     if tipus_actual == "concepte_udc":
@@ -173,125 +177,110 @@ def generar(tipus_actual):
             "tipus": tipus_actual
         }
 
-    if tipus_actual.startswith("operacions_nombres_"):
-        operador = tipus_actual[len("operacions_nombres_"):]
-        return _generar_operacio_nombres(tipus_actual, operador)
+    if tipus_actual == "operacions_fraccions_restes":
+        # Crida i executa l'entorn interactiu de Resta de Fraccions (mateix o diferent denominador, amb reducció pel M.C.D.)
+        app_resta_fraccio = ControladorRestaFraccio()
+        tornar_a_menu = app_resta_fraccio.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Resta de Fraccions",
+            "detall": "Has practicat la resta de fraccions amb mateix i diferent denominador, i la reducció del resultat amb el M.C.D.!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Tria si vols practicar amb el mateix denominador o amb denominadors diferents.",
+                "2. Prem 'Següent pas' per veure el càlcul de l'm.c.m. (si cal) i la resta pas a pas.",
+                "3. Comprova la fracció resultat reduïda al màxim amb el M.C.D."
+            ],
+            "tipus": tipus_actual
+        }
 
-    if tipus_actual.startswith("operacions_fraccions_"):
-        operador = tipus_actual[len("operacions_fraccions_"):]
-        return _generar_operacio_fraccions(tipus_actual, operador)
+    if tipus_actual == "operacions_fraccions_sumes":
+        # Crida i executa l'entorn interactiu de Suma de Fraccions (mateix o diferent denominador, amb reducció pel M.C.D.)
+        app_suma_fraccio = ControladorSumaFraccio()
+        tornar_a_menu = app_suma_fraccio.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Suma de Fraccions",
+            "detall": "Has practicat la suma de fraccions amb mateix i diferent denominador, i la reducció del resultat amb el M.C.D.!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Tria si vols practicar amb el mateix denominador o amb denominadors diferents.",
+                "2. Prem 'Següent pas' per veure el càlcul de l'm.c.m. (si cal) i la suma pas a pas.",
+                "3. Comprova la fracció resultat reduïda al màxim amb el M.C.D."
+            ],
+            "tipus": tipus_actual
+        }
 
+    if tipus_actual == "operacions_nombres_divisions":
+        # Crida i executa l'entorn interactiu de Divisions amb Nombres (divisor d'1, 2 o 3 xifres)
+        app_divisio = ControladorDivisio()
+        tornar_a_menu = app_divisio.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Divisions amb Nombres",
+            "detall": "Has practicat les divisions pas a pas amb divisor d'1, 2 o 3 xifres!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Tria si vols practicar amb un divisor d'1, 2 o 3 xifres.",
+                "2. Prem 'Següent pas' per veure cada pas de la divisió amb el mètode de la caixa.",
+                "3. Comprova el resultat amb la prova de la divisió."
+            ],
+            "tipus": tipus_actual
+        }
 
-def _text_fraccio(fraccio):
-    """ Representa una Fraction com a text: enter si es simplifica a denominador 1, si no num/den """
-    if fraccio.denominator == 1:
-        return str(fraccio.numerator)
-    return f"{fraccio.numerator}/{fraccio.denominator}"
+    if tipus_actual == "operacions_nombres_multiplicacions":
+        # Crida i executa l'entorn interactiu de Multiplicacions amb portades (multiplicador d'1, 2 o 3 xifres)
+        app_multiplicacio = ControladorMultiplicacio()
+        tornar_a_menu = app_multiplicacio.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Multiplicacions amb Nombres",
+            "detall": "Has practicat les multiplicacions amb portades amb multiplicador d'1, 2 o 3 xifres!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Tria si vols practicar amb un multiplicador d'1, 2 o 3 xifres.",
+                "2. Prem 'Següent pas' per veure cada producte parcial i les portades.",
+                "3. Comprova el resultat final de la multiplicació."
+            ],
+            "tipus": tipus_actual
+        }
 
+    if tipus_actual == "operacions_nombres_restes":
+        # Crida i executa l'entorn interactiu de la Resta amb Portades (mètode de compensació)
+        app_resta = RestaPortadesApp()
+        tornar_a_menu = app_resta.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Resta amb Portades",
+            "detall": "Has practicat la resta amb portades pel mètode de compensació!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Resta primer les unitats; si la xifra de dalt és menor, hi afegeixes un 1 (10 unitats).",
+                "2. La portada s'envia a sota de la columna següent i se suma a la xifra inferior.",
+                "3. Repeteix amb les decenes i les centenes fins a obtenir el resultat final."
+            ],
+            "tipus": tipus_actual
+        }
 
-def _generar_fraccio_simple():
-    """ Genera una fracció pròpia senzilla (numerador < denominador) per als exercicis de Primària """
-    denominador = random.randint(2, 9)
-    numerador = random.randint(1, denominador - 1)
-    return Fraction(numerador, denominador)
-
-
-def _generar_operacio_nombres(tipus_actual, operador):
-    """ Genera un exercici d'Operacions amb Nombres (enters) per a sumes, restes, multiplicacions i divisions """
-    if operador == "sumes":
-        n1, n2 = random.randint(1, 50), random.randint(1, 50)
-        res = n1 + n2
-        detall = f"{n1} + {n2} = ?"
-        passos = [
-            f"1. Tenim una suma de {n1} més {n2}.",
-            "2. Ajuntem les quantitats comptant cap endavant.",
-            f"3. El resultat final és {res}."
-        ]
-    elif operador == "restes":
-        n1, n2 = random.randint(1, 50), random.randint(1, 50)
-        n_gran, n_petit = (n1, n2) if n1 >= n2 else (n2, n1)
-        res = n_gran - n_petit
-        detall = f"{n_gran} - {n_petit} = ?"
-        passos = [
-            f"1. Tenim una resta: {n_gran} menys {n_petit}.",
-            "2. Traiem la quantitat menor de la major.",
-            f"3. El resultat final és {res}."
-        ]
-    elif operador == "multiplicacions":
-        n1, n2 = random.randint(2, 12), random.randint(2, 12)
-        res = n1 * n2
-        detall = f"{n1} × {n2} = ?"
-        passos = [
-            f"1. Tenim una multiplicació: {n1} per {n2}.",
-            f"2. Sumem {n1} de manera iterativa {n2} vegades.",
-            f"3. El resultat final és {res}."
-        ]
-    else:  # divisions
-        divisor = random.randint(2, 10)
-        quocient = random.randint(2, 10)
-        dividend = divisor * quocient
-        res = quocient
-        detall = f"{dividend} ÷ {divisor} = ?"
-        passos = [
-            f"1. Tenim una divisió: {dividend} entre {divisor}.",
-            f"2. Repartim {dividend} en grups iguals de {divisor}.",
-            f"3. El resultat final és {res}."
-        ]
-
-    return {
-        "enunciat": "Exercici d'Operacions amb Nombres:",
-        "detall": detall,
-        "resposta_correcta": str(res),
-        "passos": passos,
-        "tipus": tipus_actual
-    }
-
-
-def _generar_operacio_fraccions(tipus_actual, operador):
-    """ Genera un exercici d'Operacions amb Fraccions per a sumes, restes, multiplicacions i divisions """
-    f1 = _generar_fraccio_simple()
-    f2 = _generar_fraccio_simple()
-
-    if operador == "sumes":
-        res = f1 + f2
-        detall = f"{_text_fraccio(f1)} + {_text_fraccio(f2)} = ?"
-        passos = [
-            f"1. Tenim la suma de fraccions {_text_fraccio(f1)} + {_text_fraccio(f2)}.",
-            "2. Busquem un denominador comú i sumem els numeradors.",
-            f"3. Simplifiquem si cal: el resultat final és {_text_fraccio(res)}."
-        ]
-    elif operador == "restes":
-        if f1 < f2:
-            f1, f2 = f2, f1
-        res = f1 - f2
-        detall = f"{_text_fraccio(f1)} - {_text_fraccio(f2)} = ?"
-        passos = [
-            f"1. Tenim la resta de fraccions {_text_fraccio(f1)} - {_text_fraccio(f2)}.",
-            "2. Busquem un denominador comú i restem els numeradors.",
-            f"3. Simplifiquem si cal: el resultat final és {_text_fraccio(res)}."
-        ]
-    elif operador == "multiplicacions":
-        res = f1 * f2
-        detall = f"{_text_fraccio(f1)} × {_text_fraccio(f2)} = ?"
-        passos = [
-            f"1. Tenim la multiplicació de fraccions {_text_fraccio(f1)} × {_text_fraccio(f2)}.",
-            "2. Multipliquem numerador per numerador i denominador per denominador.",
-            f"3. Simplifiquem si cal: el resultat final és {_text_fraccio(res)}."
-        ]
-    else:  # divisions
-        f2_invertida = Fraction(f2.denominator, f2.numerator)
-        res = f1 / f2
-        detall = f"{_text_fraccio(f1)} ÷ {_text_fraccio(f2)} = ?"
-        passos = [
-            f"1. Tenim la divisió de fraccions {_text_fraccio(f1)} ÷ {_text_fraccio(f2)}.",
-            f"2. Multipliquem {_text_fraccio(f1)} per la fracció invertida {_text_fraccio(f2_invertida)}.",
-            f"3. Simplifiquem si cal: el resultat final és {_text_fraccio(res)}."
-        ]
-
-    return {
-        "enunciat": "Exercici d'Operacions amb Fraccions:",
-        "detall": detall,
-        "resposta_correcta": _text_fraccio(res),
-        "passos": passos,
-        "tipus": tipus_actual
-    }
+    if tipus_actual == "operacions_nombres_sumes":
+        # Crida i executa l'entorn interactiu de la Suma amb Portades
+        app_suma = SumaPortadesApp()
+        tornar_a_menu = app_suma.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Suma amb Portades",
+            "detall": "Has practicat la suma amb portades!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Suma primer les unitats; si el resultat arriba a 10 o més, escrius les unitats i portes la desena.",
+                "2. La portada s'envia a la columna següent i se suma a les xifres d'aquella columna.",
+                "3. Repeteix amb les decenes i les centenes fins a obtenir el resultat final."
+            ],
+            "tipus": tipus_actual
+        }
