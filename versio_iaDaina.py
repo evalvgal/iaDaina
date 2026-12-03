@@ -4,7 +4,7 @@ AUTORA = "Eva Valverde Galcerán"
 
 #VERSIONS
 # Informació de la versió general de l'aplicació
-VERSIO_GENERAL = "v1.0.0-Alpha"
+VERSIO_GENERAL = "v1.0.0-Alpha.1"
 
 #INFANTIL
 # Informació de la versió de l'app de dibuix
