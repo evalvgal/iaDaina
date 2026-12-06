@@ -4,17 +4,22 @@ AUTORA = "Eva Valverde Galcerán"
 
 #VERSIONS
 # Informació de la versió general de l'aplicació
-VERSIO_GENERAL = "v1.0.0-Alpha.1"
+VERSIO_GENERAL = "v1.1.0-Alpha.1"
 
+#=================================================================================
 #INFANTIL
+#=================================================================================
 # Informació de la versió de l'app de dibuix
 VERSIO_DIBUIX = "v1.0.0-Alpha"
 
 # Informació de la versió de l'app de Lectoescriptura (Nombres i Lletres)
 VERSIO_LECTOESCRIPTURA = "v1.0.0-Alpha"
 
+#=================================================================================
 #PRIMARIA
-#LLENGUA
+#=================================================================================
+#Llengua
+#=================================================================================
 
 # Informació de la versió de l'app d'Accents Diacrítics
 VERSIO_DIACRITICS = "v1.0.0-Alpha"
@@ -28,7 +33,9 @@ VERSIO_DIFTONGSHIAT = "v1.0.0-Alpha"
 # Informació de la versió de l'app de la Regla Pnemotècnica del DUC
 VERSIO_DUC = "v1.0.0-Alpha"
 
-#MATEMATIQUES
+#=================================================================================
+#Matemàtiques
+#=================================================================================
 # Informació de la versió de l'app de Concepte UDC (Unitats, Desenes i Centenes)
 VERSIO_CONCEPTE_UDC = "v1.0.0-Alpha"
 
@@ -62,20 +69,36 @@ VERSIO_RESTA = "v1.0.0-Alpha"
 # Informació de la versió de l'app de Sumes amb Nombres (suma amb portades)
 VERSIO_SUMA = "v1.0.0-Alpha"
 
+#=================================================================================
+#ESO
+#=================================================================================
+#Llengua
+#=================================================================================
+
 # Informació de la versió de l'app d'Anàlisi Sintàctica (ESO)
-VERSIO_ANALISIS_SINTACTIC = "v1.0.0-Alpha"
+VERSIO_ANALISIS_SINTACTIC = "v1.1.0-Alpha.1"
+
+#=================================================================================
+#Matemàtiques
+#=================================================================================
 
 # Informació de la versió de l'app d'Equacions de 1r i 2n Grau (ESO)
-VERSIO_EQUACIONS = "v1.0.0-Alpha"
+VERSIO_EQUACIONS = "v1.1.0-Alpha.1"
 
 # Informació de la versió de l'app d'Operacions amb Polinomis (ESO)
-VERSIO_POLINOMIS = "v1.0.0-Alpha"
+VERSIO_POLINOMIS = "v1.1.0-Alpha.1"
 
 # Informació de la versió de l'app de Sistemes d'Equacions amb 2 Incògnites (ESO)
-VERSIO_SISTEMES = "v1.0.0-Alpha"
+VERSIO_SISTEMES = "vv1.1.0-Alpha.1"
+
+#=================================================================================
+#Batxillerat
+#=================================================================================
+#Matemàtiques
+#=================================================================================
 
 # Informació de la versió de l'app de Derivades pas a pas (Batxillerat)
-VERSIO_DERIVADES = "v1.0.0-Alpha"
+VERSIO_DERIVADES = "v1.1.0-Alpha.1"
 
 # Informació de la versió de l'app d'Integrals pas a pas (Batxillerat)
-VERSIO_INTEGRALS = "v1.0.0-Alpha"
+VERSIO_INTEGRALS = "v1.1.0-Alpha.1"
