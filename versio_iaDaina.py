@@ -61,3 +61,21 @@ VERSIO_RESTA = "v1.0.0-Alpha"
 
 # Informació de la versió de l'app de Sumes amb Nombres (suma amb portades)
 VERSIO_SUMA = "v1.0.0-Alpha"
+
+# Informació de la versió de l'app d'Anàlisi Sintàctica (ESO)
+VERSIO_ANALISIS_SINTACTIC = "v1.0.0-Alpha"
+
+# Informació de la versió de l'app d'Equacions de 1r i 2n Grau (ESO)
+VERSIO_EQUACIONS = "v1.0.0-Alpha"
+
+# Informació de la versió de l'app d'Operacions amb Polinomis (ESO)
+VERSIO_POLINOMIS = "v1.0.0-Alpha"
+
+# Informació de la versió de l'app de Sistemes d'Equacions amb 2 Incògnites (ESO)
+VERSIO_SISTEMES = "v1.0.0-Alpha"
+
+# Informació de la versió de l'app de Derivades pas a pas (Batxillerat)
+VERSIO_DERIVADES = "v1.0.0-Alpha"
+
+# Informació de la versió de l'app d'Integrals pas a pas (Batxillerat)
+VERSIO_INTEGRALS = "v1.0.0-Alpha"

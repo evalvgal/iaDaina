@@ -1,29 +1,41 @@
-import random
+from Batxillerat.Matematiques.Derivades.derivades import ControladorDerivades
+from Batxillerat.Matematiques.Integrals.integrals import ControladorIntegrals
 
 def generar(tipus_actual):
     if tipus_actual == "derivades":
-        a = random.randint(2, 6)
-        n = random.randint(2, 4)
-        detall = f"f(x) = {a}x^{n}"
-        res_corr = f"{a*n}x^{n-1}"
-        passos = [
-            f"1. Funció donada: f(x) = {a}x^{n}.",
-            f"2. Aplica la regla de la potència (baixa l'exponent multiplicant i resta 1): {a} · {n}x^({n}-1).",
-            f"3. Simplifica el resultat: {a*n}x^{n-1}."
-        ]
-    else:
-        detall = "Equilibra la següent reacció: H2 + O2 -> H2O"
-        res_corr = "2h2+o2->2h2o"
-        passos = [
-            "1. Compta els àtoms de cada element a reactius i productes.", 
-            "2. Ajusta els coeficients estequiomètrics per igualar hidrògens i oxígens.", 
-            "3. Comprova que es compleix la conservació de la massa."
-        ]
+        # Crida i executa l'entorn interactiu de Derivades pas a pas (nivell fàcil, intermig i difícil)
+        app_derivades = ControladorDerivades()
+        tornar_a_menu = app_derivades.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Derivades pas a pas",
+            "detall": "Has practicat el càlcul de derivades pas a pas!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Tria el nivell (fàcil, intermig o difícil) i observa la funció.",
+                "2. Prem 'Pas següent' per veure cada regla de derivació aplicada.",
+                "3. Comprova la derivada final i prem 'Nova funció' per practicar-ne una altra."
+            ],
+            "tipus": tipus_actual
+        }
 
-    return {
-        "enunciat": f"Exercici de Batxillerat ({tipus_actual}):",
-        "detall": detall,
-        "resposta_correcta": res_corr,
-        "passos": passos,
-        "tipus": tipus_actual
-    }
+    if tipus_actual == "integrals":
+        # Crida i executa l'entorn interactiu d'Integrals pas a pas (nivell fàcil, intermig i difícil)
+        app_integrals = ControladorIntegrals()
+        tornar_a_menu = app_integrals.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Integrals pas a pas",
+            "detall": "Has practicat el càlcul d'integrals pas a pas!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Tria el nivell (fàcil, intermig o difícil) i observa la funció.",
+                "2. Prem 'Pas següent' per veure cada regla d'integració aplicada.",
+                "3. Comprova la primitiva final i prem 'Nova integral' per practicar-ne una altra."
+            ],
+            "tipus": tipus_actual
+        }
+
+    return None

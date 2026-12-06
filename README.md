@@ -11,9 +11,45 @@ El projecte està organitzat sota una estructura neta i modular seguint el patr�
 ```text
 iaDaina/
 ├── Batxillerat/
+│   ├── Matematiques/
+│   │   ├── Derivades/
+│   │   │   ├── __init__.py
+│   │   │   ├── derivades.py
+│   │   │   ├── diccionariDerivades.py
+│   │   │   └── grafics_derivades.py
+│   │   ├── Integrals/
+│   │   │   ├── __init__.py
+│   │   │   ├── integrals.py
+│   │   │   ├── diccionariIntegrals.py
+│   │   │   └── grafics_integrals.py
+│   │   └── __init__.py
 │   ├── __init__.py
 │   └── exercicisBatxillerat.py
 ├── ESO/
+│   ├── Llengua/
+│   │   ├── AnalisisSintactic/
+│   │   │   ├── __init__.py
+│   │   │   ├── analisisSintactic.py
+│   │   │   ├── diccionariAnalisisSintactic.py
+│   │   │   └── grafics_analisisSintactic.py
+│   │   └── __init__.py
+│   ├── Matematiques/
+│   │   ├── Equacions/
+│   │   │   ├── __init__.py
+│   │   │   ├── equacions.py
+│   │   │   ├── diccionariEquacions.py
+│   │   │   └── grafics_equacions.py
+│   │   ├── Polinomis/
+│   │   │   ├── __init__.py
+│   │   │   ├── polinomis.py
+│   │   │   ├── diccionariPolinomis.py
+│   │   │   └── grafics_polinomis.py
+│   │   ├── Sistemes/
+│   │   │   ├── __init__.py
+│   │   │   ├── sistemes.py
+│   │   │   ├── diccionariSistemes.py
+│   │   │   └── grafics_sistemes.py
+│   │   └── __init__.py
 │   ├── __init__.py
 │   └── exercicisESO.py
 ├── Infantil/
@@ -122,7 +158,7 @@ iaDaina/
 
 - **Infantil/Dibuix/**: Aplicació interactiva de dibuix lliure amb animació procedimental intel·ligent. Classifica automàticament els traços (onades, personatges caminant com lletres/figures amb rebot i pas sincronitzat, mans que saluden o figures geomètriques) i els dóna vida amb partícules. Està composta per `dibuix.py` i `grafics_dibuix.py`.
 - **Infantil/Lectoescriptura/**: Aplicació interactiva perquè l'alumnat practiqui l'escriptura de nombres (0-9) i lletres (majúscules i minúscules) a la pissarra digital: primer es mostra una animació de com es traça l'element i després l'infant el resegueix amb el dit. Està composta per `nombreslletres.py` (control del joc i estats) i `grafics_nombreslletres.py` (vista Pygame).
-- **Infantil/exercicisInfantil.py**: Generació d'exercicis de comptatge d'objectes i reconeixement de formes.
+- **Infantil/exercicisInfantil.py**: Punt d'entrada de les activitats d'Infantil (Dibuix animat i Lectoescriptura).
 
 ### 🎒 Educació Primària
 
@@ -146,11 +182,21 @@ En entrar a l'etapa de Primària, la navegació es fa mitjançant menús en casc
 
 ### 📐 Educació Secundària Obligatòria (ESO)
 
-- **ESO/exercicisESO.py**: Problemes de física (MRU), resolució d'equacions de primer grau i anàlisi sintàctica.
+En entrar a l'etapa d'ESO, la navegació també és en cascada: primer se selecciona **Llengua** o **Matemàtiques**; dins de Llengua hi ha **Sintaxi** i dins de Matemàtiques hi ha **Equacions**, **Polinomis** i **Sistemes**. S'hi aniran afegint noves apps.
+
+- **ESO/exercicisESO.py**: Punt d'entrada de les activitats d'ESO (enllaça les apps de Sintaxi, Equacions, Polinomis i Sistemes).
+- **ESO/Llengua/AnalisisSintactic/**: Aplicació interactiva d'anàlisi sintàctica en català amb dos nivells (fàcil i difícil): construeix pas a pas l'arbre sintàctic descendent d'una frase (categories morfològiques, determinants, complements, subjecte i predicat) i en genera de noves aleatòriament. Està composta per `analisisSintactic.py` (control del joc i estats), `diccionariAnalisisSintactic.py` (banc de frases i lògica) i `grafics_analisisSintactic.py` (vista Pygame).
+- **ESO/Matematiques/Equacions/**: Aplicació interactiva per resoldre equacions de 1r i 2n grau pas a pas, amb dues modalitats (1r grau i 2n grau, amb recordatori visual de la fórmula) i generació d'exercicis nous. Està composta per `equacions.py` (control del joc i estats), `diccionariEquacions.py` (lògica matemàtica i passos) i `grafics_equacions.py` (vista Pygame).
+- **ESO/Matematiques/Polinomis/**: Aplicació interactiva d'operacions amb polinomis, amb quatre modalitats (sumes, restes, multiplicacions i divisions): mostra cada operació pas a pas amb notació de superíndex (x², x³...) i, a la divisió, la prova (multiplicació vertical i suma del residu). Està composta per `polinomis.py` (control del joc i estats), `diccionariPolinomis.py` (lògica matemàtica i passos) i `grafics_polinomis.py` (vista Pygame).
+- **ESO/Matematiques/Sistemes/**: Aplicació interactiva per resoldre sistemes d'equacions amb 2 incògnites en una sola pantalla: es pot triar el mètode (substitució, igualació o reducció) i es veu la resolució pas a pas en una pissarra amb fraccions verticals i un panell d'explicació, amb generació de sistemes nous. Està composta per `sistemes.py` (control del joc i estats), `diccionariSistemes.py` (lògica matemàtica i passos) i `grafics_sistemes.py` (vista Pygame).
 
 ### 🎓 Batxillerat
 
-- **Batxillerat/exercicisBatxillerat.py**: Càlcul de derivades mitjançant regles de potència i estequiometria química.
+En entrar a l'etapa de Batxillerat, la navegació també és en cascada: primer se selecciona **Matemàtiques** i, dins, **Derivades** o **Integrals**.
+
+- **Batxillerat/exercicisBatxillerat.py**: Punt d'entrada de les activitats de Batxillerat (enllaça les apps de Derivades i Integrals).
+- **Batxillerat/Matematiques/Derivades/**: Aplicació interactiva de derivades pas a pas, amb tres nivells (fàcil, intermig i difícil: des de potències i polinomis fins a la regla de la cadena, quocients i exponencials). Mostra superíndexs i fraccions verticals reals, avança la resolució amb 'Pas següent' i genera funcions noves. Està composta per `derivades.py` (control del joc i estats), `diccionariDerivades.py` (lògica matemàtica i passos) i `grafics_derivades.py` (vista Pygame).
+- **Batxillerat/Matematiques/Integrals/**: Aplicació interactiva d'integrals pas a pas, amb la mateixa estructura de tres nivells (fàcil, intermig i difícil), superíndexs i fraccions verticals, i generació d'integrals noves. Està composta per `integrals.py` (control del joc i estats), `diccionariIntegrals.py` (lògica matemàtica i passos) i `grafics_integrals.py` (vista Pygame).
 
 ---
 
@@ -212,10 +258,72 @@ python iaDaina.py
 python3 iaDaina.py
 ```
 
-> **Dreceres de teclat importants:**
+## ⌨️ Dreceres de teclat
 
-> - **F11**: Alterna entre el mode de pantalla completa i el mode finestra.
-> - **ESC**: Tanca completament l'aplicació des de qualsevol pantalla.
+### Dreceres generals
+
+Funcionen a tota l'aplicació, des del menú principal i dins de qualsevol programa.
+
+| Tecla | Funció |
+|-------|--------|
+| **F11** | Alterna entre el mode de pantalla completa i el mode finestra. |
+| **ESC** | Tanca completament l'aplicació des de qualsevol pantalla. |
+
+### Dreceres per aplicació
+
+#### Infantil
+
+| Aplicació | Tecla | Funció |
+|-----------|-------|--------|
+| Dibuix animat | **Ctrl + Z** | Desfà l'últim traç. |
+| Dibuix animat | **Ctrl + Y** | Refà el traç desfet. |
+| Lectoescriptura | **Lletra o número** | Escriu l'element (lletra o nombre) que s'ha de resseguir (només a la pantalla d'especificar element). |
+| Lectoescriptura | **Retrocés** | Esborra l'element escrit. |
+| Lectoescriptura | **Intro** | Confirma l'element i inicia l'animació. |
+
+#### Primària
+
+| Aplicació | Tecla | Funció |
+|-----------|-------|--------|
+| Diacrítics | **←** / **→** | Norma anterior / següent. |
+| Paraules (accentuació) | **←** / **→** | Norma anterior / següent (mode normes). |
+| Diftongs i hiats | **Text** | Escriu la separació en síl·labes. |
+| Diftongs i hiats | **Retrocés** | Esborra l'últim caràcter. |
+| Diftongs i hiats | **Intro** | Valida la resposta; un cop corregida, carrega un exercici nou. |
+| Regla DUC | **Espai** / **Intro** | Avança al pas següent. |
+| Regla DUC | **→** / **N** | Genera un nombre nou. |
+| Concepte UDC | **Espai** / **Intro** | Avança al pas següent o al nombre nou. |
+| Descomposició factorial, MCM i MCD, Fraccions (sumes, restes, multiplicacions i divisions), Nombres (sumes, restes, multiplicacions i divisions) | **Espai** / **Intro** | Avança al pas següent. |
+| Descomposició factorial, MCM i MCD, Fraccions (sumes, restes, multiplicacions i divisions), Nombres (sumes, restes, multiplicacions i divisions) | **N** | Genera un exercici nou. |
+
+#### ESO
+
+| Aplicació | Tecla | Funció |
+|-----------|-------|--------|
+| Sintaxi (menú) | **1** / **2** | Inicia el nivell fàcil / difícil. |
+| Sintaxi (exercici) | **Espai** / **Intro** | Avança al pas següent. |
+| Sintaxi (exercici) | **N** | Carrega una frase nova. |
+| Sintaxi (exercici) | **Retrocés** | Torna al menú de nivells. |
+| Equacions | **Espai** / **Intro** | Avança al pas següent. |
+| Equacions | **N** | Genera una equació nova. |
+| Polinomis (menú) | **1** / **2** / **3** / **4** | Inicia la suma / resta / multiplicació / divisió. |
+| Polinomis (exercici) | **Espai** / **Intro** | Avança al pas següent. |
+| Polinomis (exercici) | **N** | Genera un exercici nou. |
+| Polinomis (exercici) | **Retrocés** | Torna al menú d'operacions. |
+| Sistemes | **1** / **2** / **3** | Canvia el mètode: substitució / igualació / reducció. |
+| Sistemes | **Espai** / **Intro** | Avança al pas següent. |
+| Sistemes | **N** | Genera un sistema nou. |
+
+#### Batxillerat
+
+| Aplicació | Tecla | Funció |
+|-----------|-------|--------|
+| Derivades i Integrals (menú) | **1** / **2** / **3** | Inicia el nivell fàcil / intermig / difícil. |
+| Derivades i Integrals (exercici) | **Espai** / **Intro** | Avança al pas següent. |
+| Derivades i Integrals (exercici) | **N** | Genera una funció (o integral) nova. |
+| Derivades i Integrals (exercici) | **Retrocés** | Torna al menú de nivells. |
+
+> Allà on s'indica **Intro**, també funciona la tecla Intro del teclat numèric (excepte a Concepte UDC, Regla DUC, Sumes i Restes de nombres). A Integrals, al menú de nivells també es poden fer servir les xifres 1, 2 i 3 del teclat numèric.
 
 ---
 

@@ -1,42 +1,76 @@
-import random
+from ESO.Llengua.AnalisisSintactic.analisisSintactic import ControladorAnalisisSintactic
+from ESO.Matematiques.Equacions.equacions import ControladorEquacions
+from ESO.Matematiques.Polinomis.polinomis import ControladorPolinomis
+from ESO.Matematiques.Sistemes.sistemes import ControladorSistemes
 
 def generar(tipus_actual):
-    if tipus_actual == "fisica_mru":
-        v = random.randint(10, 90)
-        t = random.randint(2, 5)
-        d = v * t
-        detall = f"Un cotxe circula a {v} km/h durant {t} hores. Quina distància recorre?"
-        res_corr = f"{d} km"
-        passos = [
-            f"1. Identifica les dades: Velocitat (v) = {v} km/h, Temps (t) = {t} h.",
-            "2. Recorda la fórmula del MRU: Distància (d) = v · t.",
-            f"3. Substitueix els valors: d = {v} · {t} = {d} km."
-        ]
-    elif tipus_actual == "equacions":
-        a = random.randint(2, 6)
-        b = random.randint(1, 15)
-        x = random.randint(1, 10)
-        c = (a * x) + b
-        detall = f"{a}x + {b} = {c}  (Quin és el valor de x?)"
-        res_corr = str(x)
-        passos = [
-            f"1. Equació inicial: {a}x + {b} = {c}.",
-            f"2. Aïlla el terme amb x passant el {b} a l'altre costat restant: {a}x = {c} - {b} => {a}x = {c - b}.",
-            f"3. Despeja la x dividint pel coeficient: x = {c - b} / {a} => x = {x}."
-        ]
-    else:
-        detall = "Analitza sintàcticament la frase: 'En Joan compra pomes.'"
-        res_corr = "predicat"
-        passos = [
-            "1. Identifica el subjecte de l'oració preguntant 'Qui compra pomes?'.", 
-            "2. La resta de la frase constitueix el predicat.", 
-            "3. Identifica el nucli del predicat (el verb)."
-        ]
+    if tipus_actual == "sistemes":
+        # Crida i executa l'entorn interactiu de Sistemes d'Equacions amb 2 incògnites (substitució, igualació i reducció)
+        app_sistemes = ControladorSistemes()
+        tornar_a_menu = app_sistemes.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Sistemes d'Equacions amb 2 Incògnites",
+            "detall": "Has practicat la resolució de sistemes pels mètodes de substitució, igualació i reducció!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Tria el mètode: substitució, igualació o reducció.",
+                "2. Prem 'Pas següent' per veure cada pas de la resolució.",
+                "3. Comprova la solució i prem 'Nou exercici' per practicar-ne un altre."
+            ],
+            "tipus": tipus_actual
+        }
+    if tipus_actual == "polinomis":
+        # Crida i executa l'entorn interactiu d'Operacions amb Polinomis (sumes, restes, multiplicacions i divisions)
+        app_polinomis = ControladorPolinomis()
+        tornar_a_menu = app_polinomis.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Operacions amb Polinomis",
+            "detall": "Has practicat les operacions amb polinomis pas a pas!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Tria l'operació: suma, resta, multiplicació o divisió de polinomis.",
+                "2. Prem 'Pas següent' per veure cada pas de la resolució.",
+                "3. Comprova el resultat i prem 'Nou exercici' per practicar-ne un altre."
+            ],
+            "tipus": tipus_actual
+        }
+    if tipus_actual == "equacions":
+        # Crida i executa l'entorn interactiu d'Equacions de 1r i 2n grau (resolució pas a pas)
+        app_equacions = ControladorEquacions()
+        tornar_a_menu = app_equacions.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Equacions de 1r i 2n Grau",
+            "detall": "Has practicat la resolució d'equacions de 1r i 2n grau pas a pas!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Tria si vols practicar equacions de 1r grau o de 2n grau.",
+                "2. Prem 'Pas següent' per veure cada pas de la resolució.",
+                "3. Comprova la solució i prem 'Nou exercici' per practicar-ne una altra."
+            ],
+            "tipus": tipus_actual
+        }
+    if tipus_actual == "sintaxi":
+        # Crida i executa l'entorn interactiu d'Anàlisi Sintàctica (arbre sintàctic pas a pas)
+        app_analisis = ControladorAnalisisSintactic()
+        tornar_a_menu = app_analisis.executar()
+        if tornar_a_menu:
+            return None
+        return {
+            "enunciat": "Anàlisi Sintàctica",
+            "detall": "Has practicat l'anàlisi sintàctica construint l'arbre sintàctic pas a pas!",
+            "resposta_correcta": "practicat",
+            "passos": [
+                "1. Tria el nivell (fàcil o difícil) i observa la frase.",
+                "2. Prem 'Pas següent' per veure les categories, les funcions i el subjecte i el predicat.",
+                "3. Comprova l'arbre sintàctic complet i prem 'Nova frase' per practicar-ne una altra."
+            ],
+            "tipus": tipus_actual
+        }
 
-    return {
-        "enunciat": f"Problema d'ESO ({tipus_actual}):",
-        "detall": detall,
-        "resposta_correcta": res_corr,
-        "passos": passos,
-        "tipus": tipus_actual
-    }
+    return None

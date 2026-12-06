@@ -1,7 +1,6 @@
 EDUCATIONAL_RULES = {
     "infantil": {
-        "tipus": ["comptar_objectes", "reconeixement_formes", "dibuix_animat", "lectoescriptura"],
-        "banc_objectes": ["estrelles", "gats", "pomes", "flors"]
+        "tipus": ["dibuix_animat", "lectoescriptura"],
     },
     "primaria": {
         "tipus": [
@@ -14,10 +13,10 @@ EDUCATIONAL_RULES = {
         ],
     },
     "eso": {
-        "tipus": ["equacions", "fisica_mru", "sintaxi"],
+        "tipus": ["sintaxi", "equacions", "polinomis", "sistemes"],
     },
     "batxillerat": {
-        "tipus": ["derivades", "quimica"],
+        "tipus": ["derivades", "integrals"],
     }
 }
 
@@ -84,6 +83,29 @@ EDUCATIONAL_MENU = {
             }
         },
     },
-    "eso": _menu_pla(EDUCATIONAL_RULES["eso"]["tipus"]),
-    "batxillerat": _menu_pla(EDUCATIONAL_RULES["batxillerat"]["tipus"]),
+    "eso": {
+        "llengua": {
+            "label": "Llengua",
+            "children": {
+                "sintaxi": {"label": "Sintaxi", "tipus": "sintaxi"},
+            }
+        },
+        "matematiques": {
+            "label": "Matemàtiques",
+            "children": {
+                "equacions": {"label": "Equacions", "tipus": "equacions"},
+                "polinomis": {"label": "Polinomis", "tipus": "polinomis"},
+                "sistemes": {"label": "Sistemes", "tipus": "sistemes"},
+            }
+        },
+    },
+    "batxillerat": {
+        "matematiques": {
+            "label": "Matemàtiques",
+            "children": {
+                "derivades": {"label": "Derivades", "tipus": "derivades"},
+                "integrals": {"label": "Integrals", "tipus": "integrals"},
+            }
+        },
+    },
 }
