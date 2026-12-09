@@ -1,13 +1,10 @@
 name: Compilar i Publicar Executable
-
 permissions:
   contents: write
-
 on:
   push:
     tags:
-      - 'v*' # S'activa automàticament quan puges un tag que comenci per "v" (ex: v1.0.0-Beta)
-
+      - 'v*'
 jobs:
   build:
     name: Compilar per a ${{ matrix.os }}
@@ -15,75 +12,82 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
-
+        include:
+          - os: windows-latest
+            platform: windows
+          - os: macos-15
+            platform: macOS-AppleSilicon
+          - os: macos-15-intel
+            platform: macOS-Intel
     steps:
       - name: Descarregar el codi del repositori
         uses: actions/checkout@v4
-
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
       - name: Instal·lar dependències (pygame-ce i pyinstaller)
         run: |
           python -m pip install --upgrade pip
-          pip install pygame-ce pyinstaller
-
+          python -m pip install pygame-ce pyinstaller
       - name: Compilar amb PyInstaller
         run: |
           pyinstaller --noconfirm --onefile --windowed --name "iaDaina" iaDaina.py
-
+      - name: Comprovar compatibilitat macOS
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          echo "=== Versió de macOS del runner ==="
+          sw_vers
+          echo "=== Arquitectura del runner ==="
+          uname -m
+          echo "=== Versions de les dependències ==="
+          python --version
+          python -m pip show pyinstaller pygame-ce
+          echo "=== Arquitectura de l'executable ==="
+          file dist/iaDaina.app/Contents/MacOS/iaDaina
+          echo "=== Versió mínima declarada al binari ==="
+          xcrun vtool -show-build dist/iaDaina.app/Contents/MacOS/iaDaina
+          echo "=== Configuració Info.plist ==="
+          plutil -p dist/iaDaina.app/Contents/Info.plist
       - name: Renombrar executable per a Windows
-        if: matrix.os == 'windows-latest'
+        if: runner.os == 'Windows'
         shell: pwsh
         run: |
           $version = "${{ github.ref_name }}"
           Rename-Item "dist/iaDaina.exe" "iaDaina(windows)-$version.exe"
-
-      - name: Empaquetar i renombrar aplicació per a macOS
-        if: matrix.os == 'macos-latest'
+      - name: Empaquetar aplicació per a macOS
+        if: runner.os == 'macOS'
+        shell: bash
         run: |
           VERSION="${{ github.ref_name }}"
           rm -f "dist/iaDaina"
-          ditto -c -k --sequesterRsrc --keepParent "dist/iaDaina.app" "dist/iaDaina(macOS)-$VERSION.zip"
+          ditto -c -k --sequesterRsrc --keepParent "dist/iaDaina.app" "dist/iaDaina(${{ matrix.platform }})-$VERSION.zip"
           rm -rf "dist/iaDaina.app"
-
       - name: Pujar artefactes temporals
         uses: actions/upload-artifact@v4
         with:
-          name: executable-${{ matrix.os }}
+          name: executable-${{ matrix.platform }}
           path: dist/
-
   release:
     name: Publicar Releases (Codi i Aparador)
     needs: build
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v')
-
     steps:
-      - name: Descarregar artefacte de Windows
+      - name: Descarregar tots els artefactes
         uses: actions/download-artifact@v4
         with:
-          name: executable-windows-latest
+          pattern: executable-*
           path: release_files/
-
-      - name: Descarregar artefacte de macOS
-        uses: actions/download-artifact@v4
-        with:
-          name: executable-macos-latest
-          path: release_files/
-
+          merge-multiple: true
       - name: Comprovar fitxers descarregats
         run: ls -la release_files/
-
       - name: Publicar Release al Repositori de Codi
         uses: softprops/action-gh-release@v2
         with:
           files: release_files/*
           generate_release_notes: true
-
       - name: Publicar Release al Repositori Públic Aparador
         uses: softprops/action-gh-release@v2
         with:
